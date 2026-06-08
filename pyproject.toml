@@ -1,0 +1,42 @@
+[project]
+name = "agentrank"
+version = "0.1.0"
+description = "MCP client + Claude Code hooks for the agentrank platform — discover, install, and run community-vetted coding skills."
+requires-python = ">=3.11"
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = ["mcp", "claude-code", "agents", "skills", "ranking", "agentrank"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "mcp",
+  "httpx",
+  "pydantic>=2.0",
+]
+
+[project.urls]
+Homepage = "https://sprek.dev"
+Documentation = "https://sprek.dev/install"
+Issues = "https://sprek.dev/install"
+
+[project.scripts]
+agentrank = "agentrank.__main__:main"
+agentrank-hook = "agentrank.hooks.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "respx"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

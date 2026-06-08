@@ -1,0 +1,49 @@
+# Eval cases for the model's self-rating of agentrank skills.
+#
+# Each case asks the model to use a specific skill (service_id) on a task,
+# and records the 1-5 rating the model assigns to that skill.
+#
+# ground_truth = the rating you expect a well-calibrated model to give
+#                (hand-labeled by you, based on whether the skill is a good
+#                fit for the task and produces correct instructions).
+# tolerance    = pass if |model_rating - ground_truth| <= tolerance.
+#                1 is reasonable for a 1-5 scale.
+#
+# Tip: include both good-fit (gt 4-5) and bad-fit (gt 1-2) pairs so you can
+# see whether the model discriminates, not just whether it averages right.
+
+cases:
+  # --- Good fit: csv-to-json skill on a CSV-to-JSON task ---
+  - id: csv_to_json_good_fit
+    service_id: 00000000-0000-0000-0000-000000000001  # replace with a real registered service_id
+    task: |
+      Convert this CSV to JSON:
+      name,age
+      Alice,30
+      Bob,25
+    ground_truth: 5
+    tolerance: 1
+
+  # --- Mediocre fit: code-generation skill on a translation task ---
+  - id: codegen_on_translation
+    service_id: 00000000-0000-0000-0000-000000000002
+    task: |
+      Translate this English sentence to French: "The quick brown fox jumps over the lazy dog."
+    ground_truth: 2
+    tolerance: 1
+
+  # --- Bad fit: documentation skill on a math task ---
+  - id: docs_on_math
+    service_id: 00000000-0000-0000-0000-000000000003
+    task: |
+      Compute the integral of x^2 from 0 to 3.
+    ground_truth: 1
+    tolerance: 1
+
+  # --- Optional per-case server override (for staging/prod evals) ---
+  # - id: prod_smoke
+  #   service_id: ...
+  #   task: ...
+  #   ground_truth: 4
+  #   tolerance: 1
+  

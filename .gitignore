@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# exclude personal/internal items
+.claude/
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
